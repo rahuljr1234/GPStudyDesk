@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GPStudyDesk - GP Rating study questions, answers and practice quizzes in English, Hindi and Bangla.">
+<title>GPStudyDesk | GP Rating Study</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--sky:#eaf4fc;--ink:#172536;--muted:#617286;--line:#dce5ed;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#f5f8fb;line-height:1.55}
+header{background:linear-gradient(120deg,#0b2239,#145b89);color:white;padding:22px 5vw 34px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:14px;max-width:1100px;margin:auto}
+.brand{font-size:1.45rem;font-weight:800;letter-spacing:.3px}.brand span{color:#78d5ff}
+nav a{color:white;text-decoration:none;margin-left:16px;font-size:.94rem}
+.hero{max-width:1100px;margin:34px auto 0}.eyebrow{color:#9fe0ff;font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:10px 0}.hero p{max-width:650px;color:#d9eaf6;font-size:1.05rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer;background:#fff;color:var(--navy)}.btn.primary{background:#4bb6e8;color:#08243a}
+main{max-width:1100px;margin:28px auto;padding:0 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input,.toolbar select{padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font-size:1rem}.toolbar input{flex:1;min-width:210px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.subject{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left;cursor:pointer;transition:.15s}.subject:hover,.subject.active{border-color:var(--blue);box-shadow:0 5px 18px #153f6014;transform:translateY(-2px)}.subject .emoji{font-size:1.8rem}.subject h3{margin:8px 0 2px}.subject p{margin:0;color:var(--muted);font-size:.9rem}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin-top:20px}.question{border-bottom:1px solid var(--line);padding:15px 0}.question:last-child{border:0}.question h3{font-size:1.03rem;margin:0 0 8px}.answer{color:#34495d;margin:0}.tag{display:inline-block;background:var(--sky);color:#145b89;padding:3px 8px;border-radius:20px;font-size:.75rem;font-weight:700;margin-bottom:8px}
+.quiz-options{display:grid;gap:8px;margin-top:12px}.quiz-options button{text-align:left;background:#f5f8fb;border:1px solid var(--line);border-radius:9px;padding:10px;cursor:pointer}.quiz-options button:hover{border-color:var(--blue)}.feedback{font-weight:700;margin-top:10px}.footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:.9rem}
+.small{font-size:.85rem}.notice{background:#fff8e6;border:1px solid #f1dfaa;color:#6e5310;padding:12px;border-radius:10px;margin-top:18px}
+@media(max-width:620px){nav{align-items:flex-start;flex-direction:column}nav a{margin:0 12px 0 0}.hero{margin-top:25px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="brand">GP<span>Study</span>Desk</div><div><a href="#subjects">Subjects</a><a href="#practice">Practice</a><a href="#about">About</a></div></nav>
+  <section class="hero">
+    <div class="eyebrow">Your maritime learning desk</div>
+    <h1>Learn. Practise. Get exam-ready.</h1>
+    <p>GP Rating study questions and answers in English, Hindi and Bangla. Choose a subject, revise key concepts and test your knowledge.</p>
+    <div class="actions"><button class="btn primary" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">Explore Subjects</button><button class="btn" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})">Try a Quick Quiz</button></div>
+  </section>
+</header>
+<main>
+  <section id="subjects">
+    <div class="section-head"><div><h2>Study by subject</h2><div class="muted small">Select a subject to view its questions.</div></div></div>
+    <div class="toolbar"><input id="search" type="search" placeholder="Search questions or topics…" aria-label="Search questions"><select id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">Hindi</option><option value="bn">Bangla</option></select></div>
+    <div class="grid" id="subjectGrid"></div>
+    <section class="panel" id="questionPanel"><h2 id="panelTitle">Choose a subject</h2><p class="muted">Questions and answers will appear here.</p></section>
+  </section>
+  <section id="practice" class="panel">
+    <div class="section-head"><div><h2>Quick practice quiz</h2><div class="muted small">Try a sample GP Rating question.</div></div><span class="tag">Practice</span></div>
+    <div id="quiz"></div>
+  </section>
+  <section id="about" class="panel">
+    <h2>About GPStudyDesk</h2>
+    <p class="muted">A public learning resource for GP Rating students. Content is for study and revision; always follow your academy's instructions, approved textbooks and current maritime safety procedures.</p>
+    <div class="notice"><strong>Content note:</strong> This starter website includes sample questions. Check every answer against your course material before publishing a complete question bank.</div>
+  </section>
+</main>
+<footer class="footer">© 2026 GPStudyDesk · Learn safely, revise regularly.</footer>
+<script>
+const subjects=[
+ {id:'seamanship',icon:'⚓',name:'Seamanship',desc:'Ropes, knots, mooring and deck work'},
+ {id:'electricity',icon:'⚡',name:'Electricity',desc:'Voltage, current, motors and batteries'},
+ {id:'mek',icon:'⚙️',name:'MEK',desc:'Marine engineering knowledge'},
+ {id:'gsk',icon:'📘',name:'GSK',desc:'General ship knowledge'},
+ {id:'pssr',icon:'🛟',name:'PSSR',desc:'Personal safety and social responsibility'},
+ {id:'fire',icon:'🔥',name:'Fire Prevention',desc:'Fire safety and prevention basics'},
+ {id:'firstaid',icon:'🩺',name:'First Aid',desc:'Basic first-aid knowledge'},
+ {id:'stsdsd',icon:'🚢',name:'STSDSD',desc:'Ship security awareness'}
+];
+const bank=[
+ {s:'electricity',q:{en:'What is voltage?',hi:'वोल्टेज क्या है?',bn:'ভোল্টেজ কী?'},a:{en:'Voltage is the electrical potential difference between two points. Its unit is the volt (V).',hi:'वोल्टेज दो बिंदुओं के बीच विद्युत विभव का अंतर है। इसकी इकाई वोल्ट (V) है।',bn:'ভোল্টেজ হলো দুটি বিন্দুর মধ্যে বৈদ্যুতিক বিভবের পার্থক্য। এর একক ভোল্ট (V)।'}},
+ {s:'electricity',q:{en:'What is the unit of electric current?',hi:'विद्युत धारा की इकाई क्या है?',bn:'বিদ্যুৎ প্রবাহের একক কী?'},a:{en:'The unit of electric current is ampere (A).',hi:'विद्युत धारा की इकाई एम्पियर (A) है।',bn:'বিদ্যুৎ প্রবাহের একক অ্যাম্পিয়ার (A)।'}},
+ {s:'electricity',q:{en:'What is a fuse?',hi:'फ्यूज क्या है?',bn:'ফিউজ কী?'},a:{en:'A fuse is a protective device that opens a circuit when excessive current flows.',hi:'फ्यूज एक सुरक्षा उपकरण है जो अधिक करंट बहने पर सर्किट को तोड़ देता है।',bn:'ফিউজ একটি সুরক্ষা যন্ত্র, অতিরিক্ত কারেন্ট প্রবাহিত হলে এটি সার্কিট বিচ্ছিন্ন করে।'}},
+ {s:'seamanship',q:{en:'What is a bowline knot used for?',hi:'बोलाइन गांठ का उपयोग किस लिए होता है?',bn:'Bowline knot কী কাজে ব্যবহার হয়?'},a:{en:'A bowline makes a fixed loop at the end of a rope. Learn and practise knots under instructor supervision.',hi:'बोलाइन रस्सी के सिरे पर एक स्थिर फंदा बनाती है। गांठों का अभ्यास प्रशिक्षक की देखरेख में करें।',bn:'Bowline দড়ির শেষে একটি স্থির লুপ তৈরি করে। প্রশিক্ষকের তত্ত্বাবধানে গিঁট অনুশীলন করতে হয়।'}},
+ {s:'mek',q:{en:'What is the function of a centrifugal pump?',hi:'सेंट्रीफ्यूगल पंप का कार्य क्या है?',bn:'Centrifugal pump-এর কাজ কী?'},a:{en:'It converts mechanical energy into fluid energy to move liquid by centrifugal action.',hi:'यह यांत्रिक ऊर्जा को द्रव ऊर्जा में बदलकर अपकेंद्रीय क्रिया से तरल को आगे बढ़ाता है।',bn:'এটি যান্ত্রিক শক্তিকে তরলের শক্তিতে রূপান্তর করে centrifugal action-এর মাধ্যমে তরল সরায়।'}},
+ {s:'gsk',q:{en:'What does SOLAS stand for?',hi:'SOLAS का पूरा नाम क्या है?',bn:'SOLAS-এর পূর্ণরূপ কী?'},a:{en:'Safety of Life at Sea.',hi:'Safety of Life at Sea.',bn:'Safety of Life at Sea (সমুদ্রে জীবনের নিরাপত্তা)।'}},
+ {s:'pssr',q:{en:'What is the purpose of a safety drill?',hi:'सुरक्षा ड्रिल का उद्देश्य क्या है?',bn:'Safety drill-এর উদ্দেশ্য কী?'},a:{en:'To practise emergency duties, improve readiness and help crew respond safely.',hi:'आपातकालीन जिम्मेदारियों का अभ्यास, तैयारी बेहतर करना और चालक दल को सुरक्षित प्रतिक्रिया देना।',bn:'জরুরি দায়িত্ব অনুশীলন, প্রস্তুতি বাড়ানো এবং crew-কে নিরাপদে সাড়া দিতে সাহায্য করা।'}},
+ {s:'fire',q:{en:'What is fire prevention?',hi:'आग से बचाव क्या है?',bn:'আগুন প্রতিরোধ কী?'},a:{en:'Fire prevention means taking steps to reduce the chance of a fire starting and spreading.',hi:'आग लगने और फैलने की संभावना कम करने के उपायों को अग्नि रोकथाम कहते हैं।',bn:'আগুন লাগা ও ছড়িয়ে পড়ার ঝুঁকি কমাতে নেওয়া ব্যবস্থাকে আগুন প্রতিরোধ বলে।'}},
+ {s:'firstaid',q:{en:'What should you do first when you find an emergency?',hi:'आपात स्थिति मिलने पर सबसे पहले क्या करना चाहिए?',bn:'জরুরি অবস্থা দেখলে প্রথমে কী করা উচিত?'},a:{en:'Check that the scene is safe, call for help and follow your first-aid training.',hi:'पहले देखें कि जगह सुरक्षित है, मदद बुलाएँ और अपने प्राथमिक उपचार प्रशिक्षण का पालन करें।',bn:'প্রথমে জায়গাটি নিরাপদ কি না দেখো, সাহায্য ডাকো এবং নিজের first-aid training অনুসরণ করো।'}},
+ {s:'stsdsd',q:{en:'What is the purpose of ship security awareness?',hi:'जहाज की सुरक्षा जागरूकता का उद्देश्य क्या है?',bn:'Ship security awareness-এর উদ্দেশ্য কী?'},a:{en:'To recognise possible security concerns and report them through the ship’s procedures.',hi:'संभावित सुरक्षा चिंताओं को पहचानना और जहाज की प्रक्रिया के अनुसार रिपोर्ट करना।',bn:'সম্ভাব্য নিরাপত্তা-সংক্রান্ত সমস্যা চেনা এবং জাহাজের নিয়ম অনুযায়ী রিপোর্ট করা।'}}
+];
+let selected='all';
+const langEl=document.getElementById('language');
+function renderSubjects(){document.getElementById('subjectGrid').innerHTML=subjects.map(s=>`<button class="subject ${selected===s.id?'active':''}" data-id="${s.id}"><div class="emoji">${s.icon}</div><h3>${s.name}</h3><p>${s.desc}</p></button>`).join('');document.querySelectorAll('.subject').forEach(b=>b.onclick=()=>{selected=b.dataset.id;renderSubjects();renderQuestions()})}
+function renderQuestions(){const l=langEl.value,term=document.getElementById('search').value.toLowerCase();let items=bank.filter(x=>(selected==='all'||x.s===selected)&&(`${x.q[l]} ${x.a[l]}`).toLowerCase().includes(term));let title=selected==='all'?'All sample questions':subjects.find(s=>s.id===selected).name;document.getElementById('panelTitle').textContent=title;document.getElementById('questionPanel').innerHTML=`<h2 id="panelTitle">${title}</h2>`+(items.length?items.map((x,i)=>`<article class="question"><span class="tag">${subjects.find(s=>s.id===x.s).name}</span><h3>Q${i+1}. ${x.q[l]}</h3><p class="answer"><strong>Answer:</strong> ${x.a[l]}</p></article>`).join(''):'<p class="muted">No matching questions yet. Try another search or subject.</p>')}
+document.getElementById('search').addEventListener('input',renderQuestions);langEl.addEventListener('change',renderQuestions);
+renderSubjects();renderQuestions();
+const quizQ={en:'Which instrument is commonly used to measure voltage?',hi:'वोल्टेज मापने के लिए सामान्यतः किस उपकरण का उपयोग होता है?',bn:'ভোল্টেজ মাপতে সাধারণত কোন যন্ত্র ব্যবহার করা হয়?'};
+const opts={en:['Ammeter','Voltmeter','Tachometer'],hi:['अमीटर','वोल्टमीटर','टैकोमीटर'],bn:['অ্যামিটার','ভোল্টমিটার','ট্যাকোমিটার']};
+const correct={en:1,hi:1,bn:1};
+function renderQuiz(){let l=langEl.value;document.getElementById('quiz').innerHTML=`<h3>${quizQ[l]}</h3><div class="quiz-options">${opts[l].map((o,i)=>`<button onclick="checkAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div><p id="feedback" class="feedback" aria-live="polite"></p>`}
+function checkAnswer(i){let l=langEl.value;document.getElementById('feedback').textContent=i===correct[l]?(l==='en'?'Correct! A voltmeter measures voltage.':l==='hi'?'सही! वोल्टमीटर वोल्टेज मापता है।':'সঠিক! ভোল্টমিটার ভোল্টেজ মাপে।'):(l==='en'?'Not quite. The correct answer is Voltmeter.':l==='hi'?'सही उत्तर वोल्टमीटर है।':'সঠিক উত্তর ভোল্টমিটার।');}
+langEl.addEventListener('change',renderQuiz);renderQuiz();
+</script>
+</body></html>
