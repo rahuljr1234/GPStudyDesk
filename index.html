@@ -9296,16 +9296,32 @@ function answerQuestion(i) {
 
   if (document.getElementById("feedback").textContent) return;
 
-  if (i === q.correct) {
-    score++;
-    document.getElementById("feedback").textContent = "Correct Answer!";
-  } else {
-    document.getElementById("feedback").textContent =
-      "Wrong! Correct answer: " + q.options[q.correct];
-  }
+  
+const feedback = document.getElementById("feedback");
+const buttons = document.querySelectorAll(".quiz-options button");
 
-  document.querySelectorAll(".quiz-options button")
-    .forEach(b => b.disabled = true);
+buttons.forEach((b, index) => {
+  b.disabled = true;
+
+  if (index === q.correct) {
+    b.style.backgroundColor = "#16a34a";
+    b.style.color = "white";
+  } else if (index === i) {
+    b.style.backgroundColor = "#dc2626";
+    b.style.color = "white";
+  }
+});
+
+if (i === q.correct) {
+  score++;
+  feedback.textContent = "Correct Answer!";
+  feedback.style.color = "#16a34a";
+} else {
+  feedback.textContent =
+    "Wrong! Correct answer: " + q.options[q.correct];
+  feedback.style.color = "#dc2626";
+},
+
 
   document.getElementById("nextQuestion").style.display = "inline-block";
 }
